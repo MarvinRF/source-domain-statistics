@@ -15,8 +15,6 @@ data/synthetic/
 !data/processed/user_profile_index_h4_concrete__*.json
 # internal research notes and local agent config stay out of the public repo
 docs/notes/
-CLAUDE.md
-.claude/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/

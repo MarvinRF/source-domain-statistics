@@ -3,7 +3,7 @@
 # Source-Domain Statistics Rather than the Target Catalog: The Role of Geometric Corrections in Zero-Shot Text-Based Cross-Domain Recommendation
 
 Code for the paper *"Source-Domain Statistics Rather than the Target Catalog: The Role of Geometric Corrections in
-Zero-Shot Text-Based Cross-Domain Recommendation"* (under review at ACM TOIS).
+Zero-Shot Text-Based Cross-Domain Recommendation"*.
 
 A user's source-domain history (books) is embedded with a frozen text encoder, mean-pooled into a
 query, and used to retrieve items from a target catalog (music, movies, video games) that the user has

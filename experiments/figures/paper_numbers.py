@@ -2015,7 +2015,7 @@ def main() -> None:
         "differences are mean paired differences (units stated in the text); p-values are Holm-adjusted p of the paired "
         "sign-flip test (the primary test) unless `wilcoxon` is named. Tables and figures are written by "
         "`experiments/figures/paper_tables.py` and `granularity_figures.py` from the same files and are not repeated here. "
-        "Numbers of the literature audit (Appendix A) come from `review/tois/lit/*.md`, not from results.\n",
+        "Numbers of the literature audit (Appendix A) come from the literature-audit notes, not from results.\n",
         "| Macro | As printed | Used in | Source file | Key / computation |",
         "|---|---|---|---|---|",
     ]
