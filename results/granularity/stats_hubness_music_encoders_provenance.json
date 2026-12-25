@@ -1,0 +1,40 @@
+{
+  "runs": [
+    "hubness_music_gte.csv.gz",
+    "hubness_music_bge-large.csv.gz",
+    "hubness_music_minilm.csv.gz",
+    "hubness_music_nomic.csv.gz"
+  ],
+  "provenance": {
+    "git_commit": "efb0b30e760b37b1e6948292877b13f513884839",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "3.0.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1"
+    },
+    "timestamp_utc": "2026-12-24T20:26:29+00:00",
+    "inputs": {
+      "results/granularity/hubness_music_gte.csv.gz": {
+        "sha256": "17b160f9a7b4388db4e2aae1afb1086fcf2a54dc96a4050042e6095820475441",
+        "bytes": 3251816
+      },
+      "results/granularity/hubness_music_bge-large.csv.gz": {
+        "sha256": "a43e77948b7a56d277ec907420c2a365051fbb3295590b8561622d1f98ebb231",
+        "bytes": 3262367
+      },
+      "results/granularity/hubness_music_minilm.csv.gz": {
+        "sha256": "f0b7d8718a4e1e0f5a721d2a95fb1e578d7b357f9c6cf0ae0b115b41306aff55",
+        "bytes": 3340068
+      },
+      "results/granularity/hubness_music_nomic.csv.gz": {
+        "sha256": "55adeb9256cbf643233ad0e2da3ac08a064c98c99cd2ea690efd198a34572444",
+        "bytes": 3258071
+      }
+    }
+  }
+}

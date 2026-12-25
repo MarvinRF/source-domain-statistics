@@ -1,0 +1,35 @@
+{
+  "runs": [
+    "hubness_music_gte.csv.gz",
+    "hubness_movies_gte.csv.gz",
+    "hubness_games_gte.csv.gz"
+  ],
+  "provenance": {
+    "git_commit": "efb0b30e760b37b1e6948292877b13f513884839",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "3.0.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1"
+    },
+    "timestamp_utc": "2026-12-24T21:41:38+00:00",
+    "inputs": {
+      "results/granularity/seed43/hubness_music_gte.csv.gz": {
+        "sha256": "a4fa38009a8b8299146f077404a9bcd165dedc486c56ee4c8db656ef5ac52ce9",
+        "bytes": 3300440
+      },
+      "results/granularity/seed43/hubness_movies_gte.csv.gz": {
+        "sha256": "646519c6b95f5a1e5f39997e4d37d5f296bf8eef683b06f737b53f07d1cde05f",
+        "bytes": 9364321
+      },
+      "results/granularity/seed43/hubness_games_gte.csv.gz": {
+        "sha256": "9baa4ebff08cf21074fc0172e568556a82ae5196c14960fb9b108de1cfc7e9f3",
+        "bytes": 1448370
+      }
+    }
+  }
+}

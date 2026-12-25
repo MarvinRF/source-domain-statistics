@@ -1,0 +1,130 @@
+{
+  "runs": [
+    "profiles_alt_music_gte.csv.gz",
+    "profiles_alt_movies_gte.csv.gz",
+    "profiles_alt_games_gte.csv.gz",
+    "profiles_alt_movies2music_gte.csv.gz",
+    "profiles_alt_movies2games_gte.csv.gz",
+    "profiles_alt_music_gte_val.csv.gz",
+    "profiles_alt_movies_gte_val.csv.gz",
+    "profiles_alt_games_gte_val.csv.gz",
+    "profiles_alt_movies2music_gte_val.csv.gz",
+    "profiles_alt_movies2games_gte_val.csv.gz",
+    "seed43/profiles_alt_music_gte.csv.gz",
+    "seed44/profiles_alt_music_gte.csv.gz",
+    "seed45/profiles_alt_music_gte.csv.gz",
+    "seed46/profiles_alt_music_gte.csv.gz",
+    "seed43/profiles_alt_movies_gte.csv.gz",
+    "seed44/profiles_alt_movies_gte.csv.gz",
+    "seed45/profiles_alt_movies_gte.csv.gz",
+    "seed46/profiles_alt_movies_gte.csv.gz",
+    "seed43/profiles_alt_games_gte.csv.gz",
+    "seed44/profiles_alt_games_gte.csv.gz",
+    "seed45/profiles_alt_games_gte.csv.gz",
+    "seed46/profiles_alt_games_gte.csv.gz"
+  ],
+  "provenance": {
+    "git_commit": "efb0b30e760b37b1e6948292877b13f513884839",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "3.0.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1"
+    },
+    "timestamp_utc": "2026-12-25T02:48:22+00:00",
+    "inputs": {
+      "results/granularity/profiles_alt_music_gte.csv.gz": {
+        "sha256": "248d3ff5ee5a9a6e255199cef0853c08422cd559f768c6bdd5c35f3c862be1e6",
+        "bytes": 4766697
+      },
+      "results/granularity/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "0fbb020f9dae736e58cf07eb2a5af194bf9bdbadfbf9ddaf7be89da0a54e44ad",
+        "bytes": 13109374
+      },
+      "results/granularity/profiles_alt_games_gte.csv.gz": {
+        "sha256": "b98b471770d3ed12291c376443a6125b0c9158d705100c45221e63677bd93d0d",
+        "bytes": 2091575
+      },
+      "results/granularity/profiles_alt_movies2music_gte.csv.gz": {
+        "sha256": "3345e6e8018adc94390e141827d93a0d76c11ea365cfbb432658a3076ad9162e",
+        "bytes": 2505506
+      },
+      "results/granularity/profiles_alt_movies2games_gte.csv.gz": {
+        "sha256": "7d7098f94a7315eaaac80a1315a0612e51e8d6e1b6b898fa49ce2d03811218f6",
+        "bytes": 925084
+      },
+      "results/granularity/profiles_alt_music_gte_val.csv.gz": {
+        "sha256": "d59b8b2836f6072e534d6df7a99d4e9e233970259335a887614419d37c7ef806",
+        "bytes": 432067
+      },
+      "results/granularity/profiles_alt_movies_gte_val.csv.gz": {
+        "sha256": "3f458a2fc3bf0ab9b54864e61ff9a2723cd95ce67826496e24faf538a0390436",
+        "bytes": 1208350
+      },
+      "results/granularity/profiles_alt_games_gte_val.csv.gz": {
+        "sha256": "680c883a02570121b0045d7dcd758085b4fc2c95c98001c5edc7ecb83c7c515c",
+        "bytes": 185221
+      },
+      "results/granularity/profiles_alt_movies2music_gte_val.csv.gz": {
+        "sha256": "dd38b208584df1b1bd3d0a6544eab8cb85e08f654765fe00deba99f2d5d6a11c",
+        "bytes": 221668
+      },
+      "results/granularity/profiles_alt_movies2games_gte_val.csv.gz": {
+        "sha256": "b651e65423caac82384ae13f402591e503178ae7668d168509217ff5bbefdc58",
+        "bytes": 77447
+      },
+      "results/granularity/seed43/profiles_alt_music_gte.csv.gz": {
+        "sha256": "d0ad2fa0976bf0b2715d5850e988e09a7ed49ade4ee450c66f7f7c816e361d2e",
+        "bytes": 4811901
+      },
+      "results/granularity/seed44/profiles_alt_music_gte.csv.gz": {
+        "sha256": "3f80506723009df6a832cc8eddb3794a8f8aa296e0f2f0073fb3b5b12ed640da",
+        "bytes": 4808433
+      },
+      "results/granularity/seed45/profiles_alt_music_gte.csv.gz": {
+        "sha256": "41e650fe76f9478313752399cb153bcdb4c2fcf19e818d35bfbd9bb81a3e55a0",
+        "bytes": 4775660
+      },
+      "results/granularity/seed46/profiles_alt_music_gte.csv.gz": {
+        "sha256": "abdf364fd67eb248d504129a105b5cfe2147cd6c7d8b5f21cfa45c9b78eba37d",
+        "bytes": 4754840
+      },
+      "results/granularity/seed43/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "530b4e5f1da7faa4f78b53cfa365fd26b486ae4dfa2ead016211d17c91a4d225",
+        "bytes": 13143483
+      },
+      "results/granularity/seed44/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "be8c8270cc68ae99e1cc04b384220dcc506e8d53aff8430388bb534f59255cb5",
+        "bytes": 13103450
+      },
+      "results/granularity/seed45/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "c578cfd2077ab98453af0c75f38ad3361c1f17cb1e4c0a6ed8e8b40e6125410a",
+        "bytes": 13107706
+      },
+      "results/granularity/seed46/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "f9a8e338cca1b4694f19bf8c7005588d8ebc2f86d8ccbd96b8a83b25fa8e64d0",
+        "bytes": 13074192
+      },
+      "results/granularity/seed43/profiles_alt_games_gte.csv.gz": {
+        "sha256": "523f8280d5e6461a07d2c53c91a9ef45f9864395dee396bcd1ea069258fd90d0",
+        "bytes": 2090478
+      },
+      "results/granularity/seed44/profiles_alt_games_gte.csv.gz": {
+        "sha256": "5f27e7074c1295dc5fe2024894902fb1dd532498254a4c262768ace2ab4ffe7e",
+        "bytes": 2077954
+      },
+      "results/granularity/seed45/profiles_alt_games_gte.csv.gz": {
+        "sha256": "fbc0d6e77eb58d0899dbf42e902717aa73d3534d3ff0724567aea837a3912389",
+        "bytes": 2083883
+      },
+      "results/granularity/seed46/profiles_alt_games_gte.csv.gz": {
+        "sha256": "c46e014094a9ae0063e180125540b8c8c01e7cc259184a1028cfe57dbb6b88cd",
+        "bytes": 2099767
+      }
+    }
+  }
+}

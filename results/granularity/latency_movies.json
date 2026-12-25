@@ -1,0 +1,84 @@
+{
+  "domain": "movies",
+  "cpu_count": 16,
+  "k": 100,
+  "repeats": 3,
+  "1_thread": {
+    "exact_single": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "ms_per_user": 12.107589073999407,
+      "peak_rss_mb": 462
+    },
+    "exact_maxsim": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "ms_per_user": 45.69294417850324,
+      "peak_rss_mb": 464
+    },
+    "hnsw": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "faiss_threads": 1,
+      "build_s": 67.3,
+      "index_rss_mb": 380,
+      "single_ef64": {
+        "ms_per_user": 0.3324572484998498,
+        "recall@100": 0.583785
+      },
+      "maxsim_ef64": {
+        "ms_per_user": 2.164935582502949,
+        "recall@100": 0.903655
+      },
+      "single_ef256": {
+        "ms_per_user": 1.0029493580004782,
+        "recall@100": 0.83613
+      },
+      "maxsim_ef256": {
+        "ms_per_user": 6.530464442999801,
+        "recall@100": 0.9849300000000001
+      },
+      "peak_rss_mb": 857,
+      "index_serialized_mb": 380
+    }
+  },
+  "default_threads": {
+    "exact_single": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "ms_per_user": 9.977264832501533,
+      "peak_rss_mb": 462
+    },
+    "exact_maxsim": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "ms_per_user": 19.567831948501407,
+      "peak_rss_mb": 471
+    },
+    "hnsw": {
+      "n_users": 2000,
+      "n_items": 91164,
+      "faiss_threads": 16,
+      "build_s": 27.3,
+      "index_rss_mb": 383,
+      "single_ef64": {
+        "ms_per_user": 0.3404913625017798,
+        "recall@100": 0.5851649999999999
+      },
+      "maxsim_ef64": {
+        "ms_per_user": 1.8604057485026715,
+        "recall@100": 0.90431
+      },
+      "single_ef256": {
+        "ms_per_user": 1.0305238510009076,
+        "recall@100": 0.8359249999999999
+      },
+      "maxsim_ef256": {
+        "ms_per_user": 5.4997712959993805,
+        "recall@100": 0.985325
+      },
+      "peak_rss_mb": 859,
+      "index_serialized_mb": 380
+    }
+  }
+}

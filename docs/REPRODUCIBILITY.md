@@ -1,7 +1,7 @@
 # Reproducibility Guide
 
-How to regenerate every number behind the paper "Source-Domain Statistics, Not the Target Catalog:
-What Geometric Corrections Do in Zero-Shot Text-Based Cross-Domain Recommendation" from the
+How to regenerate every number behind the paper "Source-Domain Statistics Rather than the Target Catalog:
+The Role of Geometric Corrections in Zero-Shot Text-Based Cross-Domain Recommendation" from the
 raw Amazon Reviews 2023 files, under the **current protocol**: disjoint
 70/10/20 user splits, a ladder of relevance granularities, per-user results,
 paired statistics and mechanism diagnostics. Every command is run from the

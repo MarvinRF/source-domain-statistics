@@ -69,7 +69,7 @@ COND = {
     "popularity": "Popularity",
     "top_category": "Top-category list",
     "raw": "Raw",
-    "center_catalog": "Centering",
+    "center_catalog": "Centring",
     "abtt_catalog_D1": r"ABTT ($D{=}1$)",
     "abtt_catalog_D3": r"ABTT ($D{=}3$)",
     "abtt_catalog_D10": r"ABTT ($D{=}10$)",
@@ -1304,22 +1304,22 @@ def table_lexical_desc(R: Results) -> str:
     """Lexical matchers over the long music text (desc) against the desc-embedding conditions."""
     refs = (("center_train_users", "centred query"), ("zca_train_users_a1.0", "query ZCA"),
             ("raw", "raw"), ("popularity", "popularity"))  # fmt: skip
-    body = (
-        "Method & nDCG@10 & "
-        + " & ".join(
-            f"$\\Delta$ vs {lab} [95\\% CI] & $n_\\Delta$ & $p_{{\\mathrm{{Holm}}}}$"
-            for _, lab in refs
-        )
-        + " \\\\\n\\midrule\n"
+    hd = lambda rs: " & ".join(  # noqa: E731
+        f"$\\Delta$ vs {lab} [95\\% CI] & $n_\\Delta$ & $p_{{\\mathrm{{Holm}}}}$"
+        for _, lab in rs
     )
+    # two stacked tabulars (values + first two references | last two references) for legibility
+    body = f"Method & nDCG@10 & {hd(refs[:2])} \\\\\n\\midrule\n"
+    body2 = f"Method & {hd(refs[2:])} \\\\\n\\midrule\n"
     for cond, label in (("popularity", "Popularity list"), ("raw", "Raw"),
                         ("center_train_users", "Centred query (users)"),
                         ("zca_train_users_a1.0", "ZCA of the query (users)")):  # fmt: skip
         body += (
             f"{label} & {fnum(R.qn.loc[('music', GTE, 'desc', cond)]['ndcg10'], 4)}"
-            + " & --" * 12
+            + " & --" * 6
             + " \\\\\n"
         )
+        body2 += f"{label}" + " & --" * 6 + " \\\\\n"
     for cond, label in (
         ("bm25_desc", "BM25, long text"),
         ("idf_overlap_desc", "IDF overlap, long text"),
@@ -1330,8 +1330,9 @@ def table_lexical_desc(R: Results) -> str:
                           family="lexical_vs_content", test=f"{cond}_vs_{ref}")  # fmt: skip
             cells += [dci(t["mean_diff"], t["ci95_low"], t["ci95_high"]),
                       f"{int(t['n_nonzero_diff']):,}", pval(t["p_holm_signflip"])]  # fmt: skip
-        body += f"{label} & " + " & ".join(cells) + " \\\\\n"
-    return wrap(body, "lr" + "rrr" * 4)
+        body += f"{label} & " + " & ".join(cells[:7]) + " \\\\\n"
+        body2 += f"{label} & " + " & ".join(cells[7:]) + " \\\\\n"
+    return wrap(body, "lr" + "rrr" * 2) + "\\medskip\n" + wrap(body2, "l" + "rrr" * 2)
 
 
 CTL_ROWS = (
@@ -1952,11 +1953,10 @@ def table_bridge(R: Results, R2: Results | None = None) -> str:
     marks a CI that disagrees with the Holm test. Last block: sanity check, nDCG@10 (x1000) of
     one held-out train target item per train user for the contrastive bridge, raw, query ZCA and
     a random ranking."""
-    head = (
-        "Pair & ridge & MLP & CL & CL centred & raw & ZCA query & ridge $-$ raw & MLP $-$ raw"
-        " & CL $-$ raw & CL $-$ ZCA query & CL $-$ ridge & CL centred $-$ ZCA query \\\\\n\\midrule\n"
-    )
-    body = head
+    # two stacked tabulars (values + sanity | paired differences) for legibility
+    body = "Pair & ridge & MLP & CL & CL centred & raw & ZCA query \\\\\n\\midrule\n"
+    body2 = ("Pair & ridge $-$ raw & MLP $-$ raw & CL $-$ raw & CL $-$ ZCA query & CL $-$ ridge"
+             " & CL centred $-$ ZCA query \\\\\n\\midrule\n")  # fmt: skip
     R2 = R2 or Results("_source2")
     allp = []
     for res, doms, names in ((R, DOMAINS, DNAME), (R2, DOMAINS2, DNAME2)):
@@ -1969,17 +1969,19 @@ def table_bridge(R: Results, R2: Results | None = None) -> str:
                          "bridge_cl_vs_zca_train_users_a1.0", "bridge_cl_vs_bridge_ridge",
                          "bridge_cl_centred_vs_zca_train_users_a1.0"):  # fmt: skip
                 cells.append(_dcell(_stat_row(res.br_stats, domain=d, metric="ndcg10", test=test)))
-            body += f"{names[d]} & " + " & ".join(cells) + " \\\\\n"
+            body += f"{names[d]} & " + " & ".join(cells[:6]) + " \\\\\n"
+            body2 += f"{names[d]} & " + " & ".join(cells[6:]) + " \\\\\n"
         if res is R:
             body += "\\midrule\n"
-    body += ("\\midrule\n\\multicolumn{13}{l}{Sanity: nDCG@10 $\\times10^{3}$ of one held-out train "
+            body2 += "\\midrule\n"
+    body += ("\\midrule\n\\multicolumn{7}{l}{Sanity: nDCG@10 $\\times10^{3}$ of one held-out train "
              "target item per train user, model refitted without it} \\\\\n")  # fmt: skip
     for d, name in allp:
         s_ = json.loads((GRAN / f"bridgecl_{d}_gte.json").read_text())["sanity"]
-        body += (f"{name} & \\multicolumn{{12}}{{l}}{{contrastive {fnum(1e3 * s_['bridge_cl'], 2)}; "
+        body += (f"{name} & \\multicolumn{{6}}{{l}}{{contrastive {fnum(1e3 * s_['bridge_cl'], 2)}; "
                  f"raw {fnum(1e3 * s_['raw'], 2)}; ZCA query {fnum(1e3 * s_['zca_train_users_a1.0'], 2)}; "
                  f"random {fnum(1e3 * s_['random'], 2)} ($n={thousands(s_['n_users'])}$ users)}} \\\\\n")  # fmt: skip
-    return wrap(body, "l" + "r" * 12)
+    return wrap(body, "l" + "r" * 6) + "\\medskip\n" + wrap(body2, "l" + "r" * 6)
 
 
 def table_source2(R: Results, R2: Results | None = None) -> str:
@@ -2129,8 +2131,8 @@ def shrink_to_fit(text: str) -> str:
     )
     text = text.replace("\\end{tabular*}", "\\end{tabular}")
     return text.replace(
-        "\\begin{tabular}", "\\adjustbox{max width=\\textwidth}{\\begin{tabular}", 1
-    ).replace("\\end{tabular}", "\\end{tabular}}", 1)
+        "\\begin{tabular}", "\\adjustbox{max width=\\textwidth}{\\begin{tabular}"
+    ).replace("\\end{tabular}", "\\end{tabular}}")
 
 
 def main() -> None:

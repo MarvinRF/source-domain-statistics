@@ -1,0 +1,40 @@
+{
+  "runs": [
+    "profiles_alt_music_gte.csv.gz",
+    "profiles_alt_music_bge-large.csv.gz",
+    "profiles_alt_music_minilm.csv.gz",
+    "profiles_alt_music_nomic.csv.gz"
+  ],
+  "provenance": {
+    "git_commit": "efb0b30e760b37b1e6948292877b13f513884839",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "3.0.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1"
+    },
+    "timestamp_utc": "2026-12-24T20:27:50+00:00",
+    "inputs": {
+      "results/granularity/profiles_alt_music_gte.csv.gz": {
+        "sha256": "248d3ff5ee5a9a6e255199cef0853c08422cd559f768c6bdd5c35f3c862be1e6",
+        "bytes": 4766697
+      },
+      "results/granularity/profiles_alt_music_bge-large.csv.gz": {
+        "sha256": "af9dcbb9b2cb0eaf7604bc73f92a8e4dd15c8f24ab5bcf3ac06a8bcc47c305c8",
+        "bytes": 4721304
+      },
+      "results/granularity/profiles_alt_music_minilm.csv.gz": {
+        "sha256": "e25e027cd49ff6c1bac42efd0c95d725e79686ca586e54d19594d09615679d75",
+        "bytes": 4684379
+      },
+      "results/granularity/profiles_alt_music_nomic.csv.gz": {
+        "sha256": "66708b8b82b81c8cc2ad3322a79e091ca97d59e5ca9488356668845e07488c12",
+        "bytes": 4670958
+      }
+    }
+  }
+}

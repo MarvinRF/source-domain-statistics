@@ -1,0 +1,35 @@
+{
+  "runs": [
+    "profiles_alt_music_gte.csv.gz",
+    "profiles_alt_movies_gte.csv.gz",
+    "profiles_alt_games_gte.csv.gz"
+  ],
+  "provenance": {
+    "git_commit": "efb0b30e760b37b1e6948292877b13f513884839",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "3.0.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.8.0",
+      "sentence-transformers": "5.4.1"
+    },
+    "timestamp_utc": "2026-12-24T21:42:32+00:00",
+    "inputs": {
+      "results/granularity/seed43/profiles_alt_music_gte.csv.gz": {
+        "sha256": "d0ad2fa0976bf0b2715d5850e988e09a7ed49ade4ee450c66f7f7c816e361d2e",
+        "bytes": 4811901
+      },
+      "results/granularity/seed43/profiles_alt_movies_gte.csv.gz": {
+        "sha256": "530b4e5f1da7faa4f78b53cfa365fd26b486ae4dfa2ead016211d17c91a4d225",
+        "bytes": 13143483
+      },
+      "results/granularity/seed43/profiles_alt_games_gte.csv.gz": {
+        "sha256": "523f8280d5e6461a07d2c53c91a9ef45f9864395dee396bcd1ea069258fd90d0",
+        "bytes": 2090478
+      }
+    }
+  }
+}

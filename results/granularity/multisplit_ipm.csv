@@ -1,0 +1,16 @@
+domain,seed,raw,zca_train_users_a1.0,best_hub_arm,best_hub,maxsim__raw,mean__zcaU,zca_vs_csls,zca_vs_mp,zca_vs_qbnorm,maxsim_vs_zcaU,maxsim_zcaB_vs_zcaC,kcent_zcaB_vs_zcaC
+games,42,0.00377007,0.00641114,raw_mp,0.00544347,0.00865508,0.00641114,ns,ns,ns,better,better,better
+games,43,0.00381663,0.00683752,raw_qbnorm_b20,0.00578849,0.0083653,0.00683752,ns,ns,ns,ns,better,better
+games,44,0.00369812,0.00718707,raw_qbnorm_b1,0.00568844,0.00937802,0.00718707,better,better,better,better,ns,better
+games,45,0.00265541,0.00624484,raw_mp,0.00413542,0.0076839,0.00624484,better,better,ns,ns,better,better
+games,46,0.00376004,0.00707568,raw_mp,0.00611359,0.00768482,0.00707568,ns,ns,ns,ns,better,better
+movies,42,0.00221866,0.00627315,raw_qbnorm_b50,0.00441297,0.00682829,0.00627315,better,better,better,ns,better,better
+movies,43,0.00227093,0.00664902,raw_qbnorm_b50,0.00480098,0.00729527,0.00664902,better,better,better,ns,better,better
+movies,44,0.00240766,0.00622154,raw_qbnorm_b50,0.00465402,0.00665938,0.00622154,better,better,better,ns,better,better
+movies,45,0.00256653,0.00609197,raw_qbnorm_b50,0.00488465,0.00685117,0.00609197,better,better,better,better,better,better
+movies,46,0.00222634,0.00639597,raw_mp,0.00443121,0.00645331,0.00639597,better,better,better,ns,better,better
+music,42,0.00143321,0.00369201,raw_qbnorm_b50,0.00290538,0.00525163,0.00369201,better,better,better,better,better,better
+music,43,0.00177737,0.00444113,raw_qbnorm_b5,0.00389305,0.00548891,0.00444113,better,ns,ns,ns,better,better
+music,44,0.00135634,0.0040914,raw_qbnorm_b1,0.00331727,0.00509154,0.0040914,better,better,better,better,better,better
+music,45,0.00173891,0.00448721,raw_qbnorm_b5,0.00391759,0.00503559,0.00448721,better,ns,ns,ns,better,better
+music,46,0.00148332,0.00369917,raw_qbnorm_b50,0.00288981,0.00415125,0.00369917,better,better,better,ns,better,better

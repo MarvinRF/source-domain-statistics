@@ -1,8 +1,8 @@
 [![ci](https://github.com/MarvinRF/source-domain-statistics/actions/workflows/ci.yml/badge.svg)](https://github.com/MarvinRF/source-domain-statistics/actions/workflows/ci.yml)
 
-# Source-Domain Statistics, Not the Target Catalog
+# Source-Domain Statistics Rather than the Target Catalog: The Role of Geometric Corrections in Zero-Shot Text-Based Cross-Domain Recommendation
 
-Code for the paper *"Source-Domain Statistics, Not the Target Catalog: What Geometric Corrections Do in
+Code for the paper *"Source-Domain Statistics Rather than the Target Catalog: The Role of Geometric Corrections in
 Zero-Shot Text-Based Cross-Domain Recommendation"* (under review at ACM TOIS).
 
 A user's source-domain history (books) is embedded with a frozen text encoder, mean-pooled into a
@@ -77,7 +77,11 @@ SHA-256 of its inputs.
 | Content plus popularity (5.5) | `experiments/granularity/hybrid.py` | `hybrid` | `granularity/hybrid_*`, `stats_hybrid.csv` |
 | Collapse, hubness, homogenisation (6) | `experiments/granularity/mechanism.py` | `mechanism` | `mechanism/<domain>_<encoder>.json` |
 | Category taxonomy of the catalogs (3.3) | `experiments/granularity/taxonomy.py` | `taxonomy` | `granularity/taxonomy.json` |
-| Tables, figures and prose numbers | `experiments/figures/{paper_tables,granularity_figures,paper_numbers}.py` | `paper-assets` | the article directory |
+| Hubness-reduction rescorings: CSLS, mutual proximity, querybank normalisation (5.4) | `experiments/granularity/hubness.py` | `hubness`, `ipm-encoders`, `ipm-multisplit` | `granularity/hubness_*`, `stats_hubness*.csv` |
+| Profiles beyond the mean: recency, k-centroids, max-sim, smoothings (5.5) | `experiments/granularity/profiles_alt.py` | `profiles-alt`, `ipm-encoders`, `ipm-multisplit` | `granularity/profiles_alt_*`, `stats_profiles_alt*.csv`, `multisplit_ipm.csv` |
+| Retrieval cost, exact and HNSW (5.5) | `experiments/granularity/latency.py` | `latency` | `granularity/latency_{music,movies}.json` |
+| Side of the correction for the mean profile | `experiments/granularity/mean_side.py` | `mean-side` | `granularity/stats_mean_side*.csv`, `multisplit_mean_side.csv` |
+| Tables, figures and prose numbers | `experiments/figures/{paper_tables,granularity_figures,paper_numbers,paper_ipm}.py` | `paper-assets` | the article directory |
 
 The legacy genre-only protocol, the learned alignment modules and the first version of the study are
 kept in `experiments/{main_results,register_gap,domains,robustness,encoder_sweep,training}`,

@@ -18,7 +18,7 @@ QN_RUNS := music:gte music:gte:desc music:gte:title music:bge-large music:bge-m3
 SEEDS := 43 44 45 46  # additional user splits of `multisplit` (the main split is seed 42)
 MECH_ENCODERS := bge-large bge-m3 e5-large-v2 minilm minilm-l12 nomic qwen3 snowflake-arctic-embed-l uae-large-v1
 
-.PHONY: install test lint data splits splits-new embeddings profiles whitening evaluate significance robustness figures grid stats hybrid mechanism query-norm lexical knn controls taxonomy lexical-overlap bridge splits-seeds multisplit reproduce-check paper-assets source2
+.PHONY: install test lint data splits splits-new embeddings profiles whitening evaluate significance robustness figures grid stats hybrid mechanism query-norm lexical knn controls taxonomy lexical-overlap bridge splits-seeds multisplit reproduce-check paper-assets source2 hubness profiles-alt ipm-encoders ipm-multisplit latency mean-side
 
 install:
 	pip install -e ".[dev]"
@@ -158,8 +158,41 @@ source2:  ## movies as SOURCE (movies2music, movies2games): users, splits, grid,
 	$(PY) -m experiments.granularity.bridge --stats --pairset source2
 	$(PY) -m experiments.granularity.stats --runs $(addsuffix _gte_titlecat,$(DOMAINS2)) --tag _source2
 
+hubness:  ## CSLS, mutual proximity and inverted softmax (bank = train profiles) vs query normalisation, then the paired tests (after `query-norm`, `source2`)
+	for d in $(DOMAINS) $(DOMAINS2); do $(PY) -m experiments.granularity.hubness --domain $$d || exit 1; done
+	$(PY) -m experiments.granularity.hubness --stats
+
+profiles-alt:  ## recency, max-sim and k-centroid profiles with / without corrections, then the paired tests (after `query-norm`, `source2`)
+	for d in $(DOMAINS) $(DOMAINS2); do $(PY) -m experiments.granularity.profiles_alt --domain $$d || exit 1; done
+	$(PY) -m experiments.granularity.profiles_alt --stats
+
+IPM_ENCODERS := bge-large minilm nomic
+ipm-encoders:  ## `hubness` and `profiles-alt` for three more music encoders (after `hubness`, `profiles-alt`)
+	for e in $(IPM_ENCODERS); do $(PY) -m experiments.granularity.hubness --domain music --encoder $$e || exit 1; done
+	for e in $(IPM_ENCODERS); do $(PY) -m experiments.granularity.profiles_alt --domain music --encoder $$e || exit 1; done
+	$(PY) -m experiments.granularity.hubness --stats --pairset music_encoders
+	$(PY) -m experiments.granularity.profiles_alt --stats --pairset music_encoders
+
+ipm-multisplit:  ## `hubness` and `profiles-alt` on the additional splits (after `multisplit`), then multisplit_ipm.csv
+	for s in $(SEEDS); do \
+	  for d in $(DOMAINS); do \
+	    ACW_SPLIT_SEED=$$s $(PY) -m experiments.granularity.hubness --domain $$d || exit 1; \
+	    ACW_SPLIT_SEED=$$s $(PY) -m experiments.granularity.profiles_alt --domain $$d || exit 1; \
+	  done; \
+	  ACW_SPLIT_SEED=$$s $(PY) -m experiments.granularity.hubness --stats || exit 1; \
+	  ACW_SPLIT_SEED=$$s $(PY) -m experiments.granularity.profiles_alt --stats || exit 1; \
+	done
+	$(PY) -m experiments.granularity.multisplit_ipm
+
+latency:  ## per-user retrieval cost, exact and HNSW, single vector vs max-sim (music, movies)
+	for d in music movies; do $(PY) -m experiments.granularity.latency --domain $$d || exit 1; done
+
+mean-side:  ## paired side-of-correction tests of the mean profile over the five splits (after `profiles-alt`, `ipm-multisplit`)
+	$(PY) -m experiments.granularity.mean_side
+
 PAPER_DIR ?= paper
 paper-assets:  ## LaTeX tables and PDF figures of the article, from results/ only (PAPER_DIR=<article dir>)
 	$(PY) -m experiments.figures.paper_tables --out $(PAPER_DIR)/tables
 	$(PY) -m experiments.figures.granularity_figures --out $(PAPER_DIR)
 	$(PY) -m experiments.figures.paper_numbers --paper $(PAPER_DIR)  # numbers.tex and NUMBERS.md; needs main.tex there
+	$(PY) -m experiments.figures.paper_ipm --out $(PAPER_DIR)  # numbers_ipm.tex and the hubness / profile / latency tables
