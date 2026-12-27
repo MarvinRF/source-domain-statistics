@@ -1996,7 +1996,9 @@ def main() -> None:
     nums = build()
     main_tex = (args.paper / "main.tex").read_text()
     used = section_map(main_tex)
-    missing = sorted(set(used) - set(nums))
+    others = "".join(f.read_text() for f in args.paper.glob("numbers_*.tex"))  # paper_ipm, paper_dataset
+    elsewhere = set(re.findall(r"\\newcommand\{\\num([A-Za-z]+)\}", others))
+    missing = sorted(set(used) - set(nums) - elsewhere)
     if missing:
         raise SystemExit(f"macros used in main.tex but not defined: {missing}")
     unused = sorted(set(nums) - set(used))

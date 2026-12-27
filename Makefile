@@ -18,7 +18,7 @@ QN_RUNS := music:gte music:gte:desc music:gte:title music:bge-large music:bge-m3
 SEEDS := 43 44 45 46  # additional user splits of `multisplit` (the main split is seed 42)
 MECH_ENCODERS := bge-large bge-m3 e5-large-v2 minilm minilm-l12 nomic qwen3 snowflake-arctic-embed-l uae-large-v1
 
-.PHONY: install test lint data splits splits-new embeddings profiles whitening evaluate significance robustness figures grid stats hybrid mechanism query-norm lexical knn controls taxonomy lexical-overlap bridge splits-seeds multisplit reproduce-check paper-assets source2 hubness profiles-alt ipm-encoders ipm-multisplit latency mean-side
+.PHONY: install test lint data splits splits-new embeddings profiles whitening evaluate significance robustness figures grid stats hybrid mechanism query-norm lexical knn controls taxonomy lexical-overlap bridge splits-seeds multisplit reproduce-check paper-assets source2 hubness profiles-alt ipm-encoders ipm-multisplit latency mean-side dataset-table
 
 install:
 	pip install -e ".[dev]"
@@ -191,8 +191,11 @@ mean-side:  ## paired side-of-correction tests of the mean profile over the five
 	$(PY) -m experiments.granularity.mean_side
 
 PAPER_DIR ?= paper
+dataset-table:  ## dataset description table and macros (needs data/; PAPER_DIR=<article dir>)
+	$(PY) -m experiments.figures.paper_dataset --out $(PAPER_DIR)
+
 paper-assets:  ## LaTeX tables and PDF figures of the article, from results/ only (PAPER_DIR=<article dir>)
 	$(PY) -m experiments.figures.paper_tables --out $(PAPER_DIR)/tables
 	$(PY) -m experiments.figures.granularity_figures --out $(PAPER_DIR)
-	$(PY) -m experiments.figures.paper_numbers --paper $(PAPER_DIR)  # numbers.tex and NUMBERS.md; needs main.tex there
 	$(PY) -m experiments.figures.paper_ipm --out $(PAPER_DIR)  # numbers_ipm.tex and the hubness / profile / latency tables
+	$(PY) -m experiments.figures.paper_numbers --paper $(PAPER_DIR)  # numbers.tex and NUMBERS.md; needs main.tex there

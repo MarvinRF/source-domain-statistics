@@ -6,8 +6,7 @@ Reads ``results/granularity/`` (summary_test.csv, stats_*.csv, one JSON per run,
 ``summary_`` / ``stats_`` / ``tally_`` files of the query-normalisation (``query_norm``),
 ``lexical``, ``knn`` and ``controls`` experiments, ``taxonomy.json``, and, for the tables of
 users with a hit, the per-user ``*_gte_titlecat.csv.gz`` of the three target domains) and
-``results/mechanism/``. Table 1 also reads the user counts of ``data/splits/{domain}_stats.json``
-and the interaction means of ``data/raw/**/preprocessing_stats.json``. Nothing is hard-coded
+``results/mechanism/``. The dataset table is written by ``paper_dataset.py``. Nothing is hard-coded
 except labels and the embedding provenance of the music encoders (transcribed from
 ``docs/EMBEDDINGS.md``, see ``ENCODERS``).
 
@@ -35,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from acw.settings import RESULTS_DIR, ROOT
+from acw.settings import RESULTS_DIR
 
 GRAN = RESULTS_DIR / "granularity"
 MECH = RESULTS_DIR / "mechanism"
@@ -292,62 +291,8 @@ def levels_of(domain: str) -> list[str]:
 
 
 def table_domains() -> str:
-    stats = {
-        d: json.loads((ROOT / "data" / "splits" / f"{d}_stats.json").read_text()) for d in DOMAINS
-    }
-    prep = {
-        "music": ROOT / "data/raw/preprocessing_stats.json",
-        "movies": ROOT / "data/raw/movies/preprocessing_stats.json",
-        "games": ROOT / "data/raw/games/preprocessing_stats.json",
-    }
-    prep = {d: json.loads(p.read_text()) for d, p in prep.items()}
+    """Relevance granularities; users, items and ratings are in tab_dataset (paper_dataset.py)."""
     runs = {d: run_json(d) for d in DOMAINS}
-    mech = {d: mech_json(d) for d in DOMAINS}
-
-    def three(f) -> str:
-        return " & ".join(f(d) for d in DOMAINS)
-
-    a = "Quantity & " + " & ".join(DNAME[d] for d in DOMAINS) + " \\\\\n\\midrule\n"
-    a += (
-        "Target catalog (items) & "
-        + three(lambda d: f"{mech[d]['A']['catalog']['raw']['n']:,}")
-        + " \\\\\n"
-    )
-    a += "Eligible users & " + three(lambda d: f"{stats[d]['n_eligible']:,}") + " \\\\\n"
-    a += (
-        "Train / validation / test users & "
-        + three(
-            lambda d: f"{stats[d]['n_train']:,} / {stats[d]['n_val']:,} / {stats[d]['n_test']:,}"
-        )
-        + " \\\\\n"
-    )
-    a += (
-        "Test users evaluated & "
-        + three(lambda d: f"{runs[d]['n_eval_users']['test']:,}")
-        + " \\\\\n"
-    )
-    a += (
-        "Mean books per user (all history) & "
-        + three(lambda d: fnum(prep[d]["book_history"]["mean"], 1))
-        + " \\\\\n"
-    )
-    a += (
-        "Mean books pooled in the profile (test) & "
-        + three(lambda d: fnum(runs[d]["mean_books_pooled_eval"]["test"], 1))
-        + " \\\\\n"
-    )
-    a += (
-        "Mean target items per user (exact relevance) & "
-        + three(lambda d: fnum(prep[d]["ground_truth"]["mean"], 1))
-        + " \\\\\n"
-    )
-    tax = json.loads((GRAN / "taxonomy.json").read_text())["domains"]
-    a += (
-        "Items whose category path does not start with the department (\\%) & "
-        + three(lambda d: fnum(100 * (1 - tax[d]["position0"]["share_modal"]), 1))
-        + " \\\\\n"
-    )
-    panel_a = wrap(a, "lrrr")
 
     b = (
         "Domain & Level & Categories & Coverage & Median relevant set & Random & Top category \\\\\n"
@@ -378,8 +323,7 @@ def table_domains() -> str:
             b += f" & \\multicolumn{{6}}{{l}}{{\\textit{{not evaluated (coverage $<50\\%$): {sk}}}}} \\\\\n"
         if i < len(DOMAINS) - 1:
             b += "\\midrule\n"
-    panel_b = wrap(b, "llrrrrl")
-    return panel_a + "\\par\\medskip\n" + panel_b
+    return wrap(b, "llrrrrl")
 
 
 # ───────────────────────── Tables 2 and appendix: conditions ───────────────────

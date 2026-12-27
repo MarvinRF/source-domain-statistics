@@ -27,7 +27,7 @@ Step map (each step is also a Makefile target):
 | Title-only item text (no category labels) | 18 | rows of `grid`, `query-norm`, `lexical`, `knn`, `controls` |
 | Rerun one configuration and diff it against the committed result | 11 | `reproduce-check` |
 | Category taxonomy of the target catalogs | 7 | `taxonomy` |
-| Tables, figures and number macros of the article | 12 | `paper-assets` |
+| Tables, figures and number macros of the article | 12 | `paper-assets`, `dataset-table` |
 
 ## 1. Environment
 
@@ -353,6 +353,7 @@ status 1 otherwise.
 
 ```bash
 make paper-assets PAPER_DIR=/path/to/article   # paper_tables, granularity_figures, paper_numbers
+make dataset-table PAPER_DIR=/path/to/article  # dataset description; needs the prepared data
 ```
 
 `experiments/figures/paper_tables.py` writes one `tabular` per table to
@@ -363,10 +364,10 @@ in the prose of `<PAPER_DIR>/main.tex`, computed from the result files) and `NUM
 value, section, source file and key); it fails if `main.tex` uses an undefined macro. All three read only `results/granularity/` and `results/mechanism/` (the two hybrid tables
 `tab_hybrid` and `tab_hybrid_val` read `hybrid_*_gte.json` and `stats_hybrid.csv`; the tables of query
 normalisation, lexical baselines, controls, cold and warm items, kNN, text formats and tallies read the
-`summary_`, `stats_` and `tally_` files of sections 6 and 14-18, and Table 1 `taxonomy.json`; the table of
+`summary_`, `stats_` and `tally_` files of sections 6 and 14-18, and the table of relevance granularities `taxonomy.json`; the table of
 users with a hit also reads the per-user `*_gte_titlecat.csv.gz` of the three
-domains, and Table 1 the user counts in `data/splits/*_stats.json` and
-`data/raw/**/preprocessing_stats.json`). The provenance labels of the encoders
+domains). `experiments/figures/paper_dataset.py` writes the dataset description
+(`tab_dataset.tex`, `numbers_dataset.tex`) from `data/raw`, `data/splits` and the run files. The provenance labels of the encoders
 (verified or not, text embedded) are transcribed from `docs/EMBEDDINGS.md` in
 `ENCODERS` of `paper_tables.py`.
 

@@ -67,20 +67,21 @@ SHA-256 of its inputs.
 
 | Question (paper section) | Module | Target | Outputs in `results/` |
 |---|---|---|---|
-| Granularities and the 14 corrections of the grid (5.1) | `experiments/granularity/run_corrections.py` | `grid` | `granularity/<domain>_<encoder>_<text>.{json,csv.gz}` |
+| Granularities and the 14 corrections of the grid (6.1) | `experiments/granularity/run_corrections.py` | `grid` | `granularity/<domain>_<encoder>_<text>.{json,csv.gz}` |
 | Paired statistics, tallies for verified and unverified encoders (3, 5) | `experiments/granularity/stats.py` | `stats` | `granularity/stats_*.csv`, `summary_test.csv` |
-| Side x statistics source x operation of the query (5.2) | `experiments/granularity/query_norm.py` | `query-norm` | `granularity/query_norm_*`, `stats_query_norm.csv`, `tally_query_norm.csv` |
-| Text format: title only, title + categories, description (5.3) | `--text` of the modules above | `grid`, `query-norm`, ... | files with the suffix `_title`, `_desc` |
-| Lexical baselines (BM25, IDF overlap) (5.4) | `experiments/granularity/lexical.py` | `lexical` | `granularity/lexical_*`, `stats_lexical.csv` |
-| Shuffled profiles, cold and warm items (5.4) | `experiments/granularity/controls.py` | `controls` | `granularity/controls_*`, `stats_controls.csv` |
-| Profile kNN and its hybrids (5.5) | `experiments/granularity/knn.py` | `knn` | `granularity/knn_*`, `stats_knn.csv` |
-| Content plus popularity (5.5) | `experiments/granularity/hybrid.py` | `hybrid` | `granularity/hybrid_*`, `stats_hybrid.csv` |
+| Side x statistics source x operation of the query (6.2) | `experiments/granularity/query_norm.py` | `query-norm` | `granularity/query_norm_*`, `stats_query_norm.csv`, `tally_query_norm.csv` |
+| Text format: title only, title + categories, description (6.6) | `--text` of the modules above | `grid`, `query-norm`, ... | files with the suffix `_title`, `_desc` |
+| Lexical baselines (BM25, IDF overlap) (6.7) | `experiments/granularity/lexical.py` | `lexical` | `granularity/lexical_*`, `stats_lexical.csv` |
+| Shuffled profiles, cold and warm items (6.7) | `experiments/granularity/controls.py` | `controls` | `granularity/controls_*`, `stats_controls.csv` |
+| Profile kNN and its hybrids (6.8) | `experiments/granularity/knn.py` | `knn` | `granularity/knn_*`, `stats_knn.csv` |
+| Content plus popularity (6.8) | `experiments/granularity/hybrid.py` | `hybrid` | `granularity/hybrid_*`, `stats_hybrid.csv` |
 | Collapse, hubness, homogenisation (6) | `experiments/granularity/mechanism.py` | `mechanism` | `mechanism/<domain>_<encoder>.json` |
-| Category taxonomy of the catalogs (3.3) | `experiments/granularity/taxonomy.py` | `taxonomy` | `granularity/taxonomy.json` |
-| Hubness-reduction rescorings: CSLS, mutual proximity, querybank normalisation (5.4) | `experiments/granularity/hubness.py` | `hubness`, `ipm-encoders`, `ipm-multisplit` | `granularity/hubness_*`, `stats_hubness*.csv` |
-| Profiles beyond the mean: recency, k-centroids, max-sim, smoothings (5.5) | `experiments/granularity/profiles_alt.py` | `profiles-alt`, `ipm-encoders`, `ipm-multisplit` | `granularity/profiles_alt_*`, `stats_profiles_alt*.csv`, `multisplit_ipm.csv` |
-| Retrieval cost, exact and HNSW (5.5) | `experiments/granularity/latency.py` | `latency` | `granularity/latency_{music,movies}.json` |
+| Category taxonomy of the catalogs (4.4) | `experiments/granularity/taxonomy.py` | `taxonomy` | `granularity/taxonomy.json` |
+| Hubness-reduction rescorings: CSLS, mutual proximity, querybank normalisation (6.4) | `experiments/granularity/hubness.py` | `hubness`, `ipm-encoders`, `ipm-multisplit` | `granularity/hubness_*`, `stats_hubness*.csv` |
+| Profiles beyond the mean: recency, k-centroids, max-sim, smoothings (6.5) | `experiments/granularity/profiles_alt.py` | `profiles-alt`, `ipm-encoders`, `ipm-multisplit` | `granularity/profiles_alt_*`, `stats_profiles_alt*.csv`, `multisplit_ipm.csv` |
+| Retrieval cost, exact and HNSW (6.5) | `experiments/granularity/latency.py` | `latency` | `granularity/latency_{music,movies}.json` |
 | Side of the correction for the mean profile | `experiments/granularity/mean_side.py` | `mean-side` | `granularity/stats_mean_side*.csv`, `multisplit_mean_side.csv` |
+| Dataset description table (4.1) | `experiments/figures/paper_dataset.py` | `dataset-table` | the article directory |
 | Tables, figures and prose numbers | `experiments/figures/{paper_tables,granularity_figures,paper_numbers,paper_ipm}.py` | `paper-assets` | the article directory |
 
 The legacy genre-only protocol, the learned alignment modules and the first version of the study are
